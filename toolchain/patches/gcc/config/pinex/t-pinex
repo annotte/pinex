@@ -1,0 +1,8 @@
+# Pinex OS target make fragment
+
+# Build crt0.o from C source
+CRT0_S = $(srcdir)/config/pinex/crt0.S
+CRT0_OBJ = crt0.o
+
+$(T)crt0.o: $(CRT0_S) $(GCC_PASSES)
+	$(GCC_FOR_TARGET) -c -o $(T)crt0.o $(CRT0_S)

@@ -1,0 +1,107 @@
+Pine Programming Language - Documentation
+==========================================
+
+Pine is a compiled programming language with static typing for x86_64.
+It compiles source code directly to native ELF binaries.
+
+QUICK START
+-----------
+1. Create a .pi file: nano program.pi
+2. Write your code
+3. Compile: pine program.pi program
+4. Make executable: chmod +x program
+5. Run: ./program
+
+SYNTAX
+------
+
+Variables:
+    let x: int = 10;
+    let name: string = "Pine";
+    let pi: float = 3.14;
+    let active: bool = true;
+
+Arithmetic:
+    let a: int = 10 + 5 * 2;
+    let b: float = (10.5 + 2.3) / 2.0;
+    let c: int = a % 3;
+
+Conditionals:
+    if (x > 10) {
+        print("Greater than 10");
+    } else if (x < 5) {
+        print("Less than 5");
+    } else {
+        print("Between 5 and 10");
+    }
+
+Loops:
+    // while loop
+    let i: int = 0;
+    while i < 10 {
+        print(i);
+        i = i + 1;
+    }
+
+    // for loop
+    for j in 0..10 {
+        print(j * 2);
+    }
+
+Functions:
+    func add(a: int, b: int) -> int {
+        return a + b;
+    }
+
+    func greet(name: string) -> void {
+        print("Hello, " + name);
+    }
+
+Structs:
+    struct Point {
+        x: int;
+        y: int;
+    }
+
+    let p: Point = Point { x: 10, y: 20 };
+    print(p.x);
+
+DATA TYPES
+----------
+Type      Description                    Example
+int       64-bit integer                 42
+float     32-bit floating point          3.14
+double    64-bit floating point          3.14159
+string    String (text)                  "Hello"
+bool      Boolean                        true / false
+void      No value (functions only)
+
+OPERATORS
+---------
+Arithmetic:  +  -  *  /  %
+Comparison:  == !=  >  <  >= <=
+Logical:     and &&  or ||  not !
+
+BUILT-IN FUNCTIONS
+------------------
+print(val)          - Output value to stdout
+read_file(path)     - Read file into string
+write_file(path, c) - Write string to file
+
+EXAMPLES
+--------
+See /pine/examples/ for sample programs:
+- hello.pi - Hello World
+- calc.pi  - Calculator
+- loop.pi  - Loops demo
+- fib.pi   - Fibonacci (recursion)
+
+COMPILER
+--------
+Usage: pine <source.pi> <output>
+Example: pine hello.pi hello
+
+After compilation:
+    chmod +x hello
+    ./hello
+// Copyright (c) 2026 annotte.

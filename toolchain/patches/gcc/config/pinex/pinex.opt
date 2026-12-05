@@ -1,0 +1,5 @@
+; Pinex OS target options.
+
+nolibc
+Target Ignore
+Do not link with the C library

@@ -1,0 +1,34 @@
+# Pineberry AARCH64 Makefile
+CFLAGS = -ffreestanding -fno-pie -nostdinc -nostdlib -nodefaultlibs -Iarch/aarch64 -target aarch64-linux-gnu
+ASFLAGS = -g -target aarch64-linux-gnu
+
+KERNEL = pineberry-aarch64.bin
+
+SOURCES_C = $(wildcard arch/aarch64/core/*.c) \
+            $(wildcard arch/aarch64/drivers/video/*.c) \
+            $(wildcard arch/aarch64/drivers/input/*.c) \
+            $(wildcard arch/aarch64/drivers/system/*.c) \
+            $(wildcard arch/aarch64/fs/*.c) \
+            $(wildcard arch/aarch64/shell/*.c) \
+            $(wildcard arch/aarch64/font/*.c)
+
+SOURCES_S = arch/aarch64/boot/boot.S
+
+OBJECTS = $(SOURCES_C:.c=.o) $(SOURCES_S:.S=.o)
+
+all: $(KERNEL)
+
+$(KERNEL): $(OBJECTS)
+	ld.lld-18 -T arch/aarch64/linker.ld -o $@ $^
+
+%.o: %.c
+	clang $(CFLAGS) -c $< -o $@
+
+%.o: %.S
+	clang $(ASFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJECTS) $(KERNEL)
+
+run: $(KERNEL)
+	qemu-system-aarch64 -M virt -cpu cortex-a57 -kernel $(KERNEL) -m 128 -nographic

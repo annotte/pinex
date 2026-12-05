@@ -1,0 +1,7 @@
+# PMP repository example package
+name=pmp-demo
+version=1.0.0
+arch=x86_64
+description=Pinex Package Manager demonstration package
+depends=
+files=/usr/bin/pmp-demo
